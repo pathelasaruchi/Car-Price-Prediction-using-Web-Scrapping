@@ -61,8 +61,9 @@ def explain_tree_pipeline(
 def plot_global_shap(
     shap_explanation: Any,
     output_dir: Path | None = None,
+    show: bool = True,
 ) -> list[Path]:
-    """Display SHAP summary/bar plots and optionally save both figures."""
+    """Create SHAP summary/bar plots, optionally displaying or saving them."""
     try:
         import shap
     except ImportError as error:
@@ -86,7 +87,8 @@ def plot_global_shap(
             output_path = output_dir / filename
             figure.savefig(output_path, dpi=160, bbox_inches="tight")
             saved_paths.append(output_path)
-        plt.show()
+        if show:
+            plt.show()
         plt.close(figure)
     return saved_paths
 

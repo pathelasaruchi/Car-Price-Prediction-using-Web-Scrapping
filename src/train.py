@@ -209,7 +209,7 @@ def run_training(
             split.X_train,
             split.X_test,
         )
-        plot_global_shap(explanation, output_dir=figures_dir)
+        plot_global_shap(explanation, output_dir=figures_dir, show=False)
         explain_one_prediction(explanation).to_csv(
             metrics_dir / "individual_shap_explanation.csv",
             index=False,
