@@ -1,0 +1,13 @@
+# Python runtime files and local environments.
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Generated datasets, reports, and fitted model artifacts.
+data/processed/*
+reports/metrics/*
+reports/figures/*
+models/*
+
